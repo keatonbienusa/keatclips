@@ -192,7 +192,7 @@ def render(video: Path, words: list[dict], clip: Clip, out: Path, title_overlay=
 
 
 # ---------- pipeline ----------
-def process(src: str, cfg: dict):
+def process(src: str, cfg: dict, clips: list[Clip] | None = None):
     print(f"==> {src}")
     video = fetch(src)
     print("   transcribing...")
@@ -200,8 +200,9 @@ def process(src: str, cfg: dict):
     if not words:
         print("   no speech found, skipping")
         return
-    print("   picking clips with Claude...")
-    clips = pick_clips(words, cfg)
+    if clips is None:
+        print("   picking clips with Claude...")
+        clips = pick_clips(words, cfg)
     folder = OUT / cfg["name"] / re.sub(r"[^\w-]", "_", video.stem)
     folder.mkdir(parents=True, exist_ok=True)
     for n, c in enumerate(clips, 1):
@@ -222,6 +223,7 @@ def main():
     ap.add_argument("sources", nargs="*")
     ap.add_argument("--queue", help="text file with one URL/path per line")
     ap.add_argument("--campaign", help="campaign JSON file with rules (see campaigns/)")
+    ap.add_argument("--plan", help="JSON file with hand-picked clips ({source, clips:[...]}); skips the API")
     a = ap.parse_args()
 
     cfg = dict(DEFAULTS)
@@ -232,6 +234,11 @@ def main():
         cfg.update({k: v for k, v in camp.items() if k in DEFAULTS})
         if not a.sources and not a.queue:
             a.sources = camp.get("sources", [])
+
+    if a.plan:
+        plan = json.loads(Path(a.plan).read_text())
+        process(plan["source"], cfg, [Clip(**c) for c in plan["clips"]])
+        return
 
     todo = list(a.sources)
     if a.queue:
