@@ -192,7 +192,7 @@ def render(video: Path, words: list[dict], clip: Clip, out: Path, title_overlay=
 
 
 # ---------- pipeline ----------
-def process(src: str, cfg: dict, clips: list[Clip] | None = None):
+def process(src: str, cfg: dict, clips: list[Clip] | None = None, batch: str | None = None):
     print(f"==> {src}")
     video = fetch(src)
     print("   transcribing...")
@@ -203,7 +203,7 @@ def process(src: str, cfg: dict, clips: list[Clip] | None = None):
     if clips is None:
         print("   picking clips with Claude...")
         clips = pick_clips(words, cfg)
-    folder = OUT / cfg["name"] / re.sub(r"[^\w-]", "_", video.stem)
+    folder = OUT / cfg["name"] / (batch or re.sub(r"[^\w-]", "_", video.stem))
     folder.mkdir(parents=True, exist_ok=True)
     for n, c in enumerate(clips, 1):
         out = folder / f"clip_{n:02d}.mp4"
@@ -237,7 +237,7 @@ def main():
 
     if a.plan:
         plan = json.loads(Path(a.plan).read_text())
-        process(plan["source"], cfg, [Clip(**c) for c in plan["clips"]])
+        process(plan["source"], cfg, [Clip(**c) for c in plan["clips"]], plan.get("batch"))
         return
 
     todo = list(a.sources)
