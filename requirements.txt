@@ -1,0 +1,4 @@
+anthropic>=2.16
+yt-dlp
+faster-whisper
+pydantic

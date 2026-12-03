@@ -1,0 +1,6 @@
+.venv/
+sources/
+work/
+output/
+__pycache__/
+done.txt
