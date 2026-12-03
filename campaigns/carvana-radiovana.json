@@ -1,0 +1,20 @@
+{
+  "name": "carvana-radiovana",
+  "sources": ["https://drive.google.com/file/d/1HvPir_L5qe4YcGHzIJluo_rKdFtnilsL/view"],
+  "min_len": 15,
+  "max_len": 60,
+  "max_clips": 8,
+  "title_overlay": true,
+  "caption_suffix": "@gocarvana #carvanapartner #paidad",
+  "brief": [
+    "Show: Radiovana, a Carvana podcast hosted by Agatha 'Aggie' Chrysler Steel. Refer to her as Agatha or Aggie.",
+    "Mix three kinds of clips: branded (about Carvana), Q&A, and unhinged/funny moments. Set clip_type to one of: branded, Q&A, unhinged.",
+    "Pricing, financing and delivery details must match the video exactly. Do NOT add any new claims in titles, captions or on-screen text.",
+    "No exaggerated hooks, rage bait, hate bait, false or made-up claims, stats or dates, and no mislabeling what happens in the clip.",
+    "Avoid anything NSFW, violent, controversial, racist, homophobic or sexual.",
+    "Captions should sound like a real fan wrote them, genuine and true. A question at the end is optional.",
+    "Title style examples: 'Agatha REVEALS the [thing] about [Carvana topic]', 'No way Agatha [did something unhinged]', 'Chat is she FR??', 'Agatha loses AURA'. Capitalize one or two key words (REVEALS, SPEECHLESS, RANT, WHY, MADE SURE). Titles may end with an emoji such as 👀 😳 😭 🤯 💀.",
+    "Do not put #carvanapartner, #paidad or @gocarvana in hashtags; they are added automatically. Keep hashtags to 0-3 relevant ones.",
+    "English only."
+  ]
+}
